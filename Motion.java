@@ -1,10 +1,10 @@
 package org.firstinspires.ftc.teamcode;
 
-public class MoveScum {
+public class Motion {
     private double maxV;
     private double maxA;
 
-    public MoveScum(double maxV, double maxA){
+    public Motion(double maxV, double maxA){
         if (maxA <= 0) throw new IllegalArgumentException("maxA must be positive");
         
         this.maxV = maxV;
