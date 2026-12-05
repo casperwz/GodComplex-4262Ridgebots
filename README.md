@@ -38,7 +38,7 @@ This library assumes you're comfortable with FTC basics like configuring hardwar
 
 About the imports across all the programs: most of them aren't used. They're kept because the same set covers just about any Auton or TeleOp you'd write, so feel free to copy-paste them. Note that they still have to resolve, so every file needs FTCLib, FTC Dashboard, and the Limelight classes installed to compile. If you don't use one of those, delete its imports.
 
-# MoveScum
+# Motion
 You only need to know two values here. MaxV and MaxA. They stand for velocity and acceleration respectively. Basically, they control how fast your robot starts to move and its top speed. If they are too high, the robot may just catapult itself into a wall, so be careful with this. Do not change anything inside the actual program, only through GodObject.
 
 # GodObject
