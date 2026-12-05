@@ -54,7 +54,7 @@ public class TheGodObject extends LinearOpMode{
     private PIDController thetaCon = new PIDController(ph, ih, dh);
 
     private Curves path;
-    private MoveScum profile;
+    private Motion profile;
     private ElapsedTime timer;
 
     private CustomDrive drive;
@@ -83,7 +83,7 @@ public class TheGodObject extends LinearOpMode{
                 new Point(0, 0)
         );
 
-        profile = new MoveScum(40, 30);
+        profile = new Motion(40, 30);
 
 
         telemetry.addLine("Ready");
@@ -100,7 +100,7 @@ public class TheGodObject extends LinearOpMode{
 
 
     }
-    public void followPath(Curves path, MoveScum profile, double targetheta, double last) {
+    public void followPath(Curves path, Motion profile, double targetheta, double last) {
         xCon.reset();
         yCon.reset();
         thetaCon.reset();
@@ -114,7 +114,7 @@ public class TheGodObject extends LinearOpMode{
             if(currentTime >= last){
                 break;
             }
-            MoveScum.Profile targetState = profile.calculate(totPathDist, currentTime);
+            Motion.Profile targetState = profile.calculate(totPathDist, currentTime);
 
             Point endPoint = path.getPosT(1.0);
             if (targetState.v == 0 && Math.abs(endPoint.x - drive.x) < 2.0 && Math.abs(endPoint.y - drive.y) < 2.0) {
